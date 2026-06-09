@@ -1,0 +1,17 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.python-version.local
+
+# Large raster bundles — download from the BhuMe "Get started" page (see README).
+# We keep the small vector files (input.geojson, example_truths.geojson, predictions.geojson).
+data/**/imagery.tif
+data/**/boundaries.tif
+
+# Scratch visualisation output (a few curated samples live in docs/ instead)
+viz_out/
+patch_example.png
+
+# Console dumps (the canonical results table lives in README.md)
+final_scores.txt

@@ -1,0 +1,29 @@
+Output of:  uv run run.py --all --score
+(captured run — show this in the video instead of running live, which takes ~70-110s/village)
+
+=== 34855_vadnerbhairav_chandavad_nashik: 2457 plots ===
+  pass1: 352/2457 confident; raw drift median dx=-4.8 dy=10.7
+  corrected=866 flagged=1591 median conf=0.370
+  wrote 2457 predictions -> data\34855_vadnerbhairav_chandavad_nashik\predictions.geojson
+=== 34855_vadnerbhairav_chandavad_nashik · scored on 6 example truths ===
+coverage:    6 corrected + 0 flagged
+accuracy:    median IoU pred=0.891 vs official=0.612  (improvement=0.229, improved 1.000)
+             median centroid err=4.143 m · accurate(IoU>=.5)=1.000
+calibration: Spearman(conf,IoU)=0.829 · AUC=—   (higher = confidence tracks accuracy)
+restraint:   N/A — graded on the hidden set (no control plots here)
+
+=== 12429_malatavadi_chandgad_kolhapur: 2508 plots ===
+  pass1: 609/2508 confident; raw drift median dx=4.2 dy=4.2
+  corrected=1433 flagged=1075 median conf=0.406
+  wrote 2508 predictions -> data\12429_malatavadi_chandgad_kolhapur\predictions.geojson
+=== 12429_malatavadi_chandgad_kolhapur · scored on 3 example truths ===
+coverage:    3 corrected + 0 flagged
+accuracy:    median IoU pred=0.715 vs official=0.510  (improvement=0.205, improved 0.667)
+             median centroid err=5.781 m · accurate(IoU>=.5)=0.667
+calibration: Spearman(conf,IoU)=1.000 · AUC=1.000   (higher = confidence tracks accuracy)
+restraint:   N/A — graded on the hidden set (no control plots here)
+
+Note: the public truths are only 6 and 3 plots, so these are a directional check, not a
+grade (the kit says as much). What they show: the method improves over the official
+position and its confidence tracks accuracy on BOTH villages despite a 2x pixel-size
+difference (1.2 vs 0.6 m/px) — i.e. it generalises without per-village hand-tuning.
